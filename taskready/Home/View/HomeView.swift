@@ -242,8 +242,25 @@ class HomeView: BaseView {
         return stackView
     }()
     
+    private let gradientLayer: CAGradientLayer = {
+        let gradient = CAGradientLayer()
+        gradient.colors = [
+            UIColor(r: 255, g: 230, b: 240, a: 1).cgColor,
+            UIColor(r: 220, g: 210, b: 245, a: 1).cgColor,
+            UIColor(r: 200, g: 225, b: 255, a: 1).cgColor
+        ]
+        gradient.startPoint = CGPoint(x: 0, y: 0)
+        gradient.endPoint = CGPoint(x: 1, y: 1)
+        return gradient
+    }()
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        gradientLayer.frame = bounds
+    }
+
     override func setupViews() {
-        backgroundColor = .white
+        layer.insertSublayer(gradientLayer, at: 0)
         addSubview(squareStackView)
         
         tasksSquareView.addSubview(tasksIconTitleStack)
